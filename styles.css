@@ -635,7 +635,10 @@ a {
   padding: 0;
   position: relative;
   overflow: hidden;
-  aspect-ratio: 1 / 1.08;
+  width: 100%;
+  height: clamp(320px, 34vw, 470px);
+  max-height: calc(100vh - 150px);
+  margin: 0;
   background: var(--navy);
   box-shadow: 12px 12px 0 var(--yellow);
 }
@@ -665,7 +668,8 @@ a {
 
 @media (max-width: 850px) {
   .profile-photo {
-    max-width: 560px;
+    height: min(125vw, 480px);
+    max-height: none;
     margin: auto;
   }
 }
