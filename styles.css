@@ -632,14 +632,19 @@ a {
     margin-left: .5rem;
   }
   .profile-photo {
-  padding: 0;
+  display: block;
+  width: 100%;
+  height: 420px !important;
+  max-height: 420px !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  padding: 0 !important;
+  margin: 0;
   position: relative;
   overflow: hidden;
-  width: 100%;
-  height: clamp(320px, 34vw, 470px);
-  max-height: calc(100vh - 150px);
-  margin: 0;
   background: var(--navy);
+  border: 2px solid var(--border);
+  border-radius: 10px;
   box-shadow: 12px 12px 0 var(--yellow);
 }
 
@@ -647,6 +652,7 @@ a {
   display: block;
   width: 100%;
   height: 100%;
+  max-height: 420px;
   object-fit: cover;
   object-position: center center;
 }
@@ -668,8 +674,11 @@ a {
 
 @media (max-width: 850px) {
   .profile-photo {
-    height: min(125vw, 480px);
-    max-height: none;
-    margin: auto;
+    height: 360px !important;
+    max-height: 360px !important;
+  }
+
+  .profile-photo img {
+    max-height: 360px;
   }
 }
