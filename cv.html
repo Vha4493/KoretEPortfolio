@@ -1,38 +1,335 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Victoria's curriculum vitae." />
-    <title>Victoria | Curriculum Vitae</title>
-    <link rel="stylesheet" href="styles.css" />
-    <style>
-      .cv-page { padding: 5rem 0 7rem; background: var(--paper); }
-      .cv-top { display:flex; justify-content:space-between; gap:2rem; align-items:flex-end; border-bottom:2px solid var(--ink); padding-bottom:2rem; margin-bottom:3rem; }
-      .cv-top h1 { font-size:clamp(2.5rem,6vw,5rem); margin-bottom:.5rem; }
-      .cv-subtitle { color:var(--teal); font-weight:700; }
-      .cv-actions { display:flex; gap:.7rem; flex-wrap:wrap; }
-      .cv-section { border-top:1px solid var(--line); padding:2rem 0; display:grid; grid-template-columns:200px 1fr; gap:3rem; }
-      .cv-section h2 { font-size:1rem; text-transform:uppercase; letter-spacing:.12em; color:var(--teal); margin:0; }
-      .cv-entry { margin-bottom:2rem; }.cv-entry:last-child { margin-bottom:0; }
-      .cv-entry h3 { font-size:1.25rem; margin-bottom:.25rem; }.cv-meta { color:var(--teal); font-size:.85rem; margin-bottom:.6rem; }.cv-entry ul { margin:.5rem 0 0; padding-left:1.2rem; color:var(--muted); }
-      .skills { display:flex; flex-wrap:wrap; gap:.6rem; }.skills span { border:1px solid var(--teal); border-radius:99px; padding:.35rem .7rem; color:var(--teal); font-size:.85rem; }
-      @media (max-width:800px) { .cv-top,.cv-section { display:block; }.cv-actions { margin-top:1.5rem; }.cv-section h2 { margin-bottom:1.5rem; } }
-    </style>
-  </head>
-  <body>
-    <header class="site-header"><nav class="nav container" aria-label="Main navigation"><a class="brand" href="index.html">V<span>.</span></a><a class="button button-secondary" href="index.html">← Back to portfolio</a></nav></header>
-    <main class="cv-page"><div class="container">
-      <div class="cv-top"><div><p class="eyebrow">Curriculum vitae</p><h1>Victoria</h1><p class="cv-subtitle">Computer Science · Software Development · Emerging Biotechnology</p></div><div class="cv-actions"><a class="button button-primary" href="mailto:your-email@example.com">Contact me</a><a class="button button-secondary" href="index.html">Portfolio</a></div></div>
-      <section class="cv-section"><h2>Education</h2><div class="cv-entry"><h3>Computer Science, Concentration in Software Development</h3><p class="cv-meta">Add institution · Add expected graduation date</p><p>Add relevant coursework, honors, scholarships, or academic distinctions here.</p></div></section>
-      <section class="cv-section"><h2>Research</h2><div class="cv-entry"><h3>Researcher, Kinesiology Department</h3><p class="cv-meta">Add institution · Add dates</p><ul><li>Contributed to research in the Kinesiology Department.</li><li>Presented research findings in a formal poster presentation.</li><li>Add your research topic, methods, tools, findings, and specific contributions.</li></ul></div></section>
-      <section class="cv-section"><h2>Teaching</h2><div class="cv-entry"><h3>Teaching Assistant, Introduction to Databases</h3><p class="cv-meta">Add institution · Add dates</p><ul><li>Grade laboratory assignments and provide constructive feedback.</li><li>Tutor students on database concepts and technical problem-solving.</li><li>Add database systems, languages, or tools used.</li></ul></div></section>
-      <section class="cv-section"><h2>Leadership</h2><div><div class="cv-entry"><h3>Fundraising Chair, Sorority</h3><p class="cv-meta">Add chapter · Add dates</p><ul><li>Coordinate fundraising activities and support chapter engagement.</li><li>Add fundraising outcomes, event details, or money raised.</li></ul></div><div class="cv-entry"><h3>Former President, Gaming Club</h3><p class="cv-meta">Add club · Add dates</p><ul><li>Led a 12-hour inter-club event featuring streamed games and prizes.</li><li>Helped raise $2,700 through the event.</li><li>Managed member-retention activities and troubleshooting for the 12-hour livestream.</li></ul></div></div></section>
-      <section class="cv-section"><h2>Technical work</h2><div class="cv-entry"><h3>PC Lounge Staff</h3><p class="cv-meta">Add institution · Add dates</p><ul><li>Support students with computer access and technical questions.</li><li>Help maintain a functional and welcoming technology space.</li></ul></div></section>
-      <section class="cv-section"><h2>Projects</h2><div class="cv-entry"><h3>Add GitHub project titles</h3><p class="cv-meta">Add technologies and links</p><p>Describe the purpose, your contribution, the most important challenge you solved, and the result for each project.</p></div></section>
-      <section class="cv-section"><h2>Skills</h2><div class="skills"><span>Add programming languages</span><span>SQL / databases</span><span>Git and GitHub</span><span>Add research tools</span><span>Add other skills</span></div></section>
-      <section class="cv-section"><h2>Presentation</h2><div class="cv-entry"><h3>Research poster presentation</h3><p class="cv-meta">Add title · Add conference or event · Add date</p></div></section>
-    </div></main>
-    <footer class="footer"><div class="container"><span>© 2026 Victoria</span><span>Curriculum vitae</span></div></footer>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Victoria's curriculum vitae.">
+  <title>Victoria | Curriculum Vitae</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .cv-page {
+      padding: 5rem 0 7rem;
+      background: var(--paper);
+    }
+
+    .cv-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .cv-top h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      margin-bottom: .5rem;
+    }
+
+    .cv-subtitle {
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .cv-actions {
+      display: flex;
+      gap: .7rem;
+      flex-wrap: wrap;
+    }
+
+    .cv-section {
+      border-top: 1px solid var(--line);
+      padding: 2rem 0;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 3rem;
+    }
+
+    .cv-section h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--teal);
+      margin: 0;
+    }
+
+    .cv-entry {
+      margin-bottom: 2rem;
+    }
+
+    .cv-entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-entry h3 {
+      font-size: 1.25rem;
+      margin-bottom: .25rem;
+    }
+
+    .cv-meta {
+      color: var(--teal);
+      font-size: .85rem;
+      margin-bottom: .6rem;
+    }
+
+    .cv-entry ul {
+      margin: .5rem 0 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+    }
+
+    .skills span {
+      border: 1px solid var(--teal);
+      border-radius: 99px;
+      padding: .35rem .7rem;
+      color: var(--teal);
+      font-size: .85rem;
+    }
+
+    @media (max-width: 800px) {
+      .cv-top,
+      .cv-section {
+        display: block;
+      }
+
+      .cv-actions {
+        margin-top: 1.5rem;
+      }
+
+      .cv-section h2 {
+        margin-bottom: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html">V<span>.</span></a>
+      <a class="button button-secondary" href="index.html">← Back to portfolio</a>
+    </nav>
+  </header>
+
+  <main class="cv-page">
+    <div class="container">
+      <div class="cv-top">
+        <div>
+          <p class="eyebrow">Curriculum vitae</p>
+          <h1>Victoria Y. Ha</h1>
+          <p class="cv-subtitle">Computer Science · Software Development · Emerging Biotechnology</p>
+        </div>
+
+        <div class="cv-actions">
+          <a class="button button-primary" href="mailto:vha4493@gmail.com">Contact me</a>
+          <a class="button button-secondary" href="index.html">Portfolio</a>
+        </div>
+      </div>
+
+      <section class="cv-section">
+        <h2>Education</h2>
+
+        <div class="cv-entry">
+          <h3>B.S. Computer Science, Concentration in Software Development</h3>
+          <p class="cv-meta">California State University, Monterey Bay · Expected Fall 2027</p>
+          <p>GPA: 3.4</p>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>Honors & Training</h2>
+
+        <div class="cv-entry">
+          <ul>
+            <li>Dean’s List, Spring 2026</li>
+            <li>CITI training completed for human-subjects research</li>
+            <li>Participated in three research data-collection sessions</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>Research</h2>
+
+        <div class="cv-entry">
+          <h3>Researcher & Software Developer, University Kinesiology Research</h3>
+          <p class="cv-meta">Super Smash Otters Software Development Team · January 2025 – Present</p>
+
+          <ul>
+            <li>Develop Python/Flask applications supporting database-backed authentication, feedback functionality, and research data workflows.</li>
+            <li>Contribute to human-subjects research investigating cognitive performance, dexterity, and reaction performance in gamers.</li>
+            <li>Administer participant assessments according to study procedures and record experimental data; participated in three data-collection sessions.</li>
+            <li>Collaborate with interdisciplinary research and development teams to support application functionality, participant data collection, and data integrity.</li>
+            <li>Served as first-listed poster author and sole presenter at Southwest ACSM on October 23, 2026.</li>
+            <li>Co-authored and presented “A Cross-sectional Comparison Between Shooter Game Subgenres on Cognitive and Dexterity-based Outcomes.”</li>
+            <li>Contributed to a cross-sectional study of 28 college-aged casual gamers: 10 hero shooter players and 18 traditional shooter players.</li>
+            <li>Supported analysis of PsyToolkit cognitive tasks and Purdue Pegboard dexterity tests.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>Teaching</h2>
+
+        <div class="cv-entry">
+          <h3>Teaching Assistant, Introduction to Database Systems</h3>
+          <p class="cv-meta">CSU Monterey Bay, School of Computing and Design · August 2026 – Present</p>
+
+          <ul>
+            <li>Grade SQL, relational database, and database design coursework.</li>
+            <li>Tutor students on database concepts and technical problem-solving.</li>
+            <li>Guide students through queries, concepts, and assignment debugging.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>Leadership</h2>
+
+        <div>
+          <div class="cv-entry">
+            <h3>Fundraising Chair, Sigma Omega Nu Latina Interest Sorority, Inc.</h3>
+            <p class="cv-meta">Add dates</p>
+
+            <ul>
+              <li>Support chapter fundraising activities and member engagement.</li>
+            </ul>
+          </div>
+
+          <div class="cv-entry">
+            <h3>Acting President & Inter-Club Council Representative, Otters Gaming and Esports Club</h3>
+            <p class="cv-meta">Joined November 2025 · President since December 2025</p>
+
+            <ul>
+              <li>Coordinated cross-functional teams and technical operations for a 12-hour Extra Life fundraiser on January 26, 2026.</li>
+              <li>Helped raise $2,676 for Children’s Miracle Network.</li>
+              <li>Managed member-retention activities and troubleshooting for the 12-hour livestream.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>Technical Work</h2>
+
+        <div class="cv-entry">
+          <h3>Student Gaming Lounge Attendant, Otter Esports Lounge</h3>
+          <p class="cv-meta">Marina, CA · March 2026 – Present</p>
+
+          <ul>
+            <li>Maintain shared computing operations, including GGLeap user registration, guest accounts, workstation and peripheral cable management, and tracking records for technical issues, outages, and system performance.</li>
+            <li>Diagnose and resolve hardware, software, account, and peripheral issues using structured troubleshooting and ticketing workflows.</li>
+            <li>Manage user check-in, facility access, capacity, and policy compliance.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>Projects</h2>
+
+        <div>
+          <div class="cv-entry">
+            <h3>BrainWorm</h3>
+            <p class="cv-meta">
+              Kotlin · Supabase · Google OAuth 2.0 · REST APIs · Render ·
+              <a href="https://github.com/Niko-Proud/CST-438_Project_2_App">GitHub</a>
+            </p>
+
+            <ul>
+              <li>Implemented backend user-service controllers and REST endpoints for retrieval, deletion, and role updates.</li>
+              <li>Designed Google OAuth 2.0 and database integration for authenticated, role-based access.</li>
+              <li>Built Kotlin administration workflows for account deletion and administrator promotion.</li>
+            </ul>
+          </div>
+
+          <div class="cv-entry">
+            <h3>Hive Trivia</h3>
+            <p class="cv-meta">
+              Java · JavaFX · SQLite/JDBC · Git ·
+              <a href="https://github.com/MatejDev-Code/Hive_Trivia">GitHub</a>
+            </p>
+
+            <ul>
+              <li>Designed a centralized SceneManager and JavaFX controllers for navigation and application state.</li>
+              <li>Implemented SQLite/JDBC authentication and score persistence across a three-table relational model.</li>
+              <li>Applied the Observer design pattern while taking primary ownership of app architecture and database functionality.</li>
+            </ul>
+          </div>
+
+          <div class="cv-entry">
+            <h3>Restaurant Discovery App</h3>
+            <p class="cv-meta">
+              Kotlin · Jetpack Compose · Detekt ·
+              <a href="https://github.com/BrysonRuck/Project1">GitHub</a>
+            </p>
+
+            <ul>
+              <li>Developed Android UI components for authentication, profile management, and local restaurant browsing.</li>
+              <li>Integrated Detekt static analysis into the shared Gradle project to support maintainable code.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>Skills</h2>
+
+        <div class="skills">
+          <span>Python</span>
+          <span>Java</span>
+          <span>Kotlin</span>
+          <span>SQL</span>
+          <span>SQLite</span>
+          <span>PostgreSQL</span>
+          <span>Redis</span>
+          <span>Flask</span>
+          <span>JavaFX</span>
+          <span>Jetpack Compose</span>
+          <span>REST APIs</span>
+          <span>Google OAuth 2.0</span>
+          <span>Git / GitHub</span>
+          <span>Detekt</span>
+          <span>Relational database design</span>
+          <span>Data integrity</span>
+          <span>Client-server architecture</span>
+          <span>Structured troubleshooting</span>
+          <span>Micropipetting</span>
+          <span>Gel electrophoresis</span>
+          <span>Bacterial culturing</span>
+        </div>
+      </section>
+
+      <section class="cv-section">
+        <h2>Presentation</h2>
+
+        <div class="cv-entry">
+          <h3>
+            “A Cross-sectional Comparison Between Shooter Game Subgenres on Cognitive and Dexterity-based Outcomes”
+          </h3>
+
+          <p class="cv-meta">
+            Southwest ACSM · October 23, 2026 · First-listed poster author and sole presenter
+          </p>
+
+          <a href="assets/VictoriaHa_SWACSM26_FPS.pdf">View poster PDF</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© 2026 Victoria</span>
+      <span>Curriculum vitae</span>
+    </div>
+  </footer>
+</body>
 </html>
