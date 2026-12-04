@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Victoria's curriculum vitae." />
+    <title>Victoria | Curriculum Vitae</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .cv-page { padding: 5rem 0 7rem; background: var(--paper); }
+      .cv-top { display:flex; justify-content:space-between; gap:2rem; align-items:flex-end; border-bottom:2px solid var(--ink); padding-bottom:2rem; margin-bottom:3rem; }
+      .cv-top h1 { font-size:clamp(2.5rem,6vw,5rem); margin-bottom:.5rem; }
+      .cv-subtitle { color:var(--teal); font-weight:700; }
+      .cv-actions { display:flex; gap:.7rem; flex-wrap:wrap; }
+      .cv-section { border-top:1px solid var(--line); padding:2rem 0; display:grid; grid-template-columns:200px 1fr; gap:3rem; }
+      .cv-section h2 { font-size:1rem; text-transform:uppercase; letter-spacing:.12em; color:var(--teal); margin:0; }
+      .cv-entry { margin-bottom:2rem; }.cv-entry:last-child { margin-bottom:0; }
+      .cv-entry h3 { font-size:1.25rem; margin-bottom:.25rem; }.cv-meta { color:var(--teal); font-size:.85rem; margin-bottom:.6rem; }.cv-entry ul { margin:.5rem 0 0; padding-left:1.2rem; color:var(--muted); }
+      .skills { display:flex; flex-wrap:wrap; gap:.6rem; }.skills span { border:1px solid var(--teal); border-radius:99px; padding:.35rem .7rem; color:var(--teal); font-size:.85rem; }
+      @media (max-width:800px) { .cv-top,.cv-section { display:block; }.cv-actions { margin-top:1.5rem; }.cv-section h2 { margin-bottom:1.5rem; } }
+    </style>
+  </head>
+  <body>
+    <header class="site-header"><nav class="nav container" aria-label="Main navigation"><a class="brand" href="index.html">V<span>.</span></a><a class="button button-secondary" href="index.html">← Back to portfolio</a></nav></header>
+    <main class="cv-page"><div class="container">
+      <div class="cv-top"><div><p class="eyebrow">Curriculum vitae</p><h1>Victoria</h1><p class="cv-subtitle">Computer Science · Software Development · Emerging Biotechnology</p></div><div class="cv-actions"><a class="button button-primary" href="mailto:your-email@example.com">Contact me</a><a class="button button-secondary" href="index.html">Portfolio</a></div></div>
+      <section class="cv-section"><h2>Education</h2><div class="cv-entry"><h3>Computer Science, Concentration in Software Development</h3><p class="cv-meta">Add institution · Add expected graduation date</p><p>Add relevant coursework, honors, scholarships, or academic distinctions here.</p></div></section>
+      <section class="cv-section"><h2>Research</h2><div class="cv-entry"><h3>Researcher, Kinesiology Department</h3><p class="cv-meta">Add institution · Add dates</p><ul><li>Contributed to research in the Kinesiology Department.</li><li>Presented research findings in a formal poster presentation.</li><li>Add your research topic, methods, tools, findings, and specific contributions.</li></ul></div></section>
+      <section class="cv-section"><h2>Teaching</h2><div class="cv-entry"><h3>Teaching Assistant, Introduction to Databases</h3><p class="cv-meta">Add institution · Add dates</p><ul><li>Grade laboratory assignments and provide constructive feedback.</li><li>Tutor students on database concepts and technical problem-solving.</li><li>Add database systems, languages, or tools used.</li></ul></div></section>
+      <section class="cv-section"><h2>Leadership</h2><div><div class="cv-entry"><h3>Fundraising Chair, Sorority</h3><p class="cv-meta">Add chapter · Add dates</p><ul><li>Coordinate fundraising activities and support chapter engagement.</li><li>Add fundraising outcomes, event details, or money raised.</li></ul></div><div class="cv-entry"><h3>Former President, Gaming Club</h3><p class="cv-meta">Add club · Add dates</p><ul><li>Led a 12-hour inter-club event featuring streamed games and prizes.</li><li>Helped raise $2,700 through the event.</li><li>Managed member-retention activities and troubleshooting for the 12-hour livestream.</li></ul></div></div></section>
+      <section class="cv-section"><h2>Technical work</h2><div class="cv-entry"><h3>PC Lounge Staff</h3><p class="cv-meta">Add institution · Add dates</p><ul><li>Support students with computer access and technical questions.</li><li>Help maintain a functional and welcoming technology space.</li></ul></div></section>
+      <section class="cv-section"><h2>Projects</h2><div class="cv-entry"><h3>Add GitHub project titles</h3><p class="cv-meta">Add technologies and links</p><p>Describe the purpose, your contribution, the most important challenge you solved, and the result for each project.</p></div></section>
+      <section class="cv-section"><h2>Skills</h2><div class="skills"><span>Add programming languages</span><span>SQL / databases</span><span>Git and GitHub</span><span>Add research tools</span><span>Add other skills</span></div></section>
+      <section class="cv-section"><h2>Presentation</h2><div class="cv-entry"><h3>Research poster presentation</h3><p class="cv-meta">Add title · Add conference or event · Add date</p></div></section>
+    </div></main>
+    <footer class="footer"><div class="container"><span>© 2026 Victoria</span><span>Curriculum vitae</span></div></footer>
+  </body>
+</html>
